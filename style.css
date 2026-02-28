@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css?family=Indie+Flower');
+@import url('https://fonts.googleapis.com/css?family=Amatic+SC');
+
+:root{
+  --w: 320px;
+  --h: 440px;
+}
+
+*{ box-sizing: border-box; }
+
+body {
+  font-family: 'Indie Flower', cursive !important;
+  background: #FDE3A7; /*CAPE HONEY*/
+  margin: 0;
+  padding: 0;
+}
+
+::selection { background: transparent; }
+
+/* Center the book */
+.wrap{
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+h4 {
+  font-size: 28px;
+  line-height: 1.15;       /* FIXED */
+  margin: 6px 0;
+  font-family: 'Amatic SC', cursive !important;
+  text-align: center;
+}
+
+.margin{ margin-bottom: 12px; }
+.color1{ color:#1BBC9B; }
+.color2{ color:#C0392B; }
+
+/* BOOK */
+.card {
+  color: #013243;
+  width: var(--w);
+  height: var(--h);
+  background: #e0e1dc;
+  position: relative;
+
+  transform-style: preserve-3d;
+  transform: perspective(2000px);
+  box-shadow: inset 300px 0 50px rgba(0,0,0,.5), 20px 0 60px rgba(0,0,0,.5);
+  transition: transform 1s, box-shadow 1s;
+}
+
+/* OPEN only by click */
+.card.open {
+  transform: perspective(2000px) rotate(14deg) scale(1.05);
+  box-shadow: inset 20px 0 50px rgba(0,0,0,.5), 0 10px 100px rgba(0,0,0,.5);
+}
+
+.card:before {
+  content:'';
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: #BAC1BA;
+  transform-origin: bottom;
+  transform: skewX(-45deg);
+}
+
+.card:after {
+  content:'';
+  position: absolute;
+  top: 0;
+  right: -5px;
+  width: 5px;
+  height: 100%;
+  background: #92A29C;
+  transform-origin: left;
+  transform: skewY(-45deg);
+}
+
+/* COVER */
+.imgBox {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-origin: left;
+  transition: .7s;
+  z-index: 2;
+}
+
+.bark {
+  position: absolute;
+  background: #e0e1dc;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: .7s;
+}
+
+.imgBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* FIXED image sizing */
+  display: block;
+}
+
+/* OPEN cover by click */
+.card.open .imgBox {
+  transform: rotateY(-135deg);
+  pointer-events: none;
+}
+
+.card.open .bark {
+  opacity: 1;
+  box-shadow: 300px 200px 100px rgba(0, 0, 0, .4) inset;
+}
+
+/* INSIDE */
+.details {
+  position: absolute;
+  inset: 0;
+  padding: 18px 16px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.details p {
+  font-size: 15px;
+  line-height: 1.55;      /* FIXED */
+  margin: 6px 0;          /* FIXED */
+  transform: none;        /* FIXED (no messy rotate) */
+  padding: 0;
+}
+
+.text-right { text-align: right; }
+
+.ps{
+  margin-top: 10px;
+  opacity: .85;
+  font-size: 13px;
+}
+
+/* Hint text */
+.tapHint{
+  margin-top: auto;
+  font-family: 'Amatic SC', cursive;
+  font-size: 18px;
+  text-align: center;
+  opacity: .75;
+}
+
+/* RESPONSIVE */
+@media (max-width: 420px){
+  :root{
+    --w: 92vw;
+    --h: 70vh;
+  }
+  h4{ font-size: 26px; }
+  .details p{ font-size: 14px; }
+}
